@@ -78,3 +78,13 @@ ATUALIZAÇÃO — HISTÓRICOS E INDICADORES (NOV/2026)
 - Advertências/Suspensões: histórico por funcionário e por função; agrupamento conforme o tipo registrado.
 - Tabelas: barra horizontal fixa na parte inferior para facilitar a navegação lateral.
 - Relatório de EPI: vencimento avaliado por funcionário + item entregue, considerando a entrega mais recente daquele mesmo EPI; não transfere vencimento de um item para outro.
+
+
+ATUALIZAÇÃO — DEMISSÕES, AUSÊNCIAS DIÁRIAS E FÉRIAS POR MÊS
+- Na Visão Geral, o card FUNCIONÁRIOS EM AVISO PRÉVIO exibe a quantidade de pessoas com aviso vigente/futuro.
+- Na área Funcionários foi incluída a subaba AUSÊNCIAS DIÁRIAS, com data, nome do funcionário, matrícula e função.
+- A subaba DEMISSÃO passou a se chamar DEMISSÕES.
+- No cadastro de aviso, AVISO PRÉVIO INDENIZADO define automaticamente 0 DIAS; cumprimento de aviso define 30 DIAS COM REDUÇÃO DIÁRIA DE 2 HORAS.
+- A data prevista de término é calculada a partir da DATA DE INÍCIO DO AVISO.
+- Férias programadas são agrupadas por mês, com a quantidade e a relação de funcionários.
+- Para banco existente, execute MIGRACAO_AUSENCIAS_DIARIAS.sql no Supabase. Para banco novo, SETUP_FINAL.sql já inclui a tabela.
