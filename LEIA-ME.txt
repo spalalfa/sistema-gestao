@@ -111,3 +111,25 @@ ATUALIZAÇÃO V4 — CONTROLE DE AFASTAMENTO INSS
 4. O filtro por função está disponível na aba Atestados.
 5. Nas linhas dos funcionários e registros relacionados, o sistema apresenta o status de afastamento, dias afastado, previsão de retorno ultrapassada ou data de retorno efetiva.
 6. A Visão Geral identifica o mês anterior pelo nome e ano, com indicadores verdes para funcionários sem faltas/atestados e vermelhos para funcionários com pelo menos um registro, sem duplicar pessoas.
+
+ATUALIZAÇÃO V5 — 12/12/2026
+- Faltas: novos cards com quantidade de funcionários únicos que faltaram no período total e no mês atual, sem duplicar pessoas com várias faltas.
+- Atestados: afastamentos INSS marcados como contínuos permanecem contabilizados mesmo quando a data prevista do atestado venceu, até o registro do retorno efetivo.
+- Funcionários: cards adicionais de Afastados INSS e Suspensões, com atalhos para filtrar os funcionários correspondentes.
+- Férias: classificação aplicada tanto à tabela quanto às férias programadas agrupadas por mês; prioridade numérica respeita inclusive ordem 0 e desempata por data e nome.
+- Advertências e Suspensões: o campo Data Aplicada, os dias de afastamento e o retorno são liberados quando o tipo é SUSPENSÃO DISCIPLINAR.
+- Cabeçalho global: dia da semana, data atual ampliada e relógio em todas as telas, inclusive em dispositivos móveis.
+- Estilo: alinhamento e centralização consistentes dos ícones.
+
+Não há nova migração SQL nesta versão. Ela utiliza os campos de controle de afastamento INSS e ordem de saída de férias já adicionados nas versões anteriores.
+
+
+PORTAL DO MOTORISTA
+===================
+1. Publique também os arquivos motorista.html, motorista.js e motorista.css na mesma pasta do index.html.
+2. No Supabase > SQL Editor, execute MIGRACAO_PORTAL_MOTORISTAS.sql.
+3. O SQL cria o acesso para funcionários ATIVOS cuja FUNÇÃO contenha MOTORISTA e que tenham CPF válido cadastrado.
+4. O login é o CPF; a senha inicial são os quatro primeiros dígitos do CPF. No primeiro acesso, o motorista deve cadastrar uma nova senha com pelo menos 8 caracteres.
+5. O motorista acessa pelo endereço do site seguido de /motorista.html. Também há um link na tela de login administrativo.
+6. Os lançamentos aparecem no painel administrativo em Frota > VIAGENS DOS MOTORISTAS. Os quilômetros são calculados pela diferença entre KM RETORNO e KM SAÍDA.
+7. A opção de salvar login rápido guarda somente o CPF no dispositivo, nunca a senha.

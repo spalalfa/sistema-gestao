@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a33"><title>Grupo Aquino | Portal do Motorista</title>
+  <link rel="stylesheet" href="motorista.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="motorista.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand"><div class="brand-icon">A</div><div><b>GRUPO AQUINO</b><span>PORTAL DO MOTORISTA</span></div><div class="clock" id="clock">--:--:--</div></header>
+    <section id="login" class="panel login-panel">
+      <div class="heading"><span class="eyebrow">ACESSO INDIVIDUAL</span><h1>Entrar no portal</h1><p>Use seu CPF cadastrado no RH.</p></div>
+      <form id="loginForm" class="form">
+        <label>CPF<input id="cpf" inputmode="numeric" autocomplete="username" maxlength="14" placeholder="000.000.000-00" required></label>
+        <label>SENHA<input id="password" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password" placeholder="Sua senha" required></label>
+        <label class="remember"><input type="checkbox" id="remember"> Salvar meu CPF neste dispositivo</label>
+        <button class="primary" type="submit">ENTRAR</button><p class="message" id="loginMessage"></p>
+        <small>A senha inicial corresponde aos quatro primeiros números do CPF. No primeiro acesso, será solicitada a criação de uma nova senha.</small>
+      </form>
+    </section>
+    <section id="portal" class="hidden">
+      <div class="welcome panel"><div><span class="eyebrow">BEM-VINDO(A)</span><h1 id="driverName">Motorista</h1><p>Registre suas saídas e retornos.</p></div><button id="logout" class="secondary">SAIR</button></div>
+      <section class="stats" id="stats"></section>
+      <section class="panel" id="tripPanel">
+        <div class="section-head"><div><span class="eyebrow">CONTROLE DE VIAGENS</span><h2 id="formTitle">Novo lançamento</h2></div></div>
+        <form id="tripForm" class="form grid">
+          <input type="hidden" id="tripId">
+          <label>PLACA *<select id="placa" required><option value="">Carregando veículos...</option></select></label>
+          <label>DATA SAÍDA *<input id="data_saida" type="date" required></label>
+          <label>HORA SAÍDA *<input id="hora_saida" type="time" required></label>
+          <label>KM SAÍDA *<input id="km_saida" type="number" min="0" step="1" required></label>
+          <label>DATA RETORNO<input id="data_retorno" type="date"></label>
+          <label>HORA RETORNO<input id="hora_retorno" type="time"></label>
+          <label>KM RETORNO<input id="km_retorno" type="number" min="0" step="1"></label>
+          <label>DESTINO (OPCIONAL)<input id="destino" maxlength="180"></label>
+          <label class="wide">OBSERVAÇÃO<textarea id="observacao" rows="3" maxlength="2000"></textarea></label>
+          <div class="form-actions wide"><button class="primary" type="submit" id="saveTrip">SALVAR LANÇAMENTO</button><button class="secondary hidden" type="button" id="cancelEdit">CANCELAR EDIÇÃO</button><p class="message" id="tripMessage"></p></div>
+        </form>
+      </section>
+      <section class="panel" id="reportPanel">
+        <div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</span><h2>Meus relatórios</h2></div><button class="secondary" id="refresh">ATUALIZAR</button></div>
+        <div id="report" class="table-wrap"><p class="muted">Carregando seus lançamentos...</p></div>
+      </section>
+      <section class="panel change-password">
+        <details><summary>Alterar minha senha</summary><form id="passwordForm" class="form grid"><label>Nova senha<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><div class="wide"><button class="secondary" type="submit">ATUALIZAR SENHA</button><p class="message" id="passwordMessage"></p></div></form></details>
+      </section>
+    </section>
+    <footer>Grupo Aquino · Controle de frota</footer>
+  </main>
+</body>
+</html>

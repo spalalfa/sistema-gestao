@@ -147,3 +147,14 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 .medical-status { display: inline-block; margin: 3px 4px 3px 0; padding: 4px 7px; border-radius: 5px; font-size: 10px; line-height: 1.35; font-weight: 800; white-space: normal; }
 .medical-status.ongoing { color: #a31616; background: #fee2e2; border: 1px solid #fca5a5; }
 .medical-status.returned { color: #166534; background: #dcfce7; border: 1px solid #86efac; }
+
+/* Refinamento visual V5: data ampliada e alinhamento consistente dos ícones */
+#todayLabel{font-size:13px;font-weight:800;letter-spacing:.025em;color:var(--ink);white-space:nowrap}
+.stat-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;line-height:1;text-align:center;vertical-align:middle}
+.stat-icon>*{display:block;margin:auto}
+.icon-btn,.nav-item,.alert-bullet,.brand-mark{display:inline-flex;align-items:center;justify-content:center}
+.nav-item{justify-content:flex-start}
+.top-actions{gap:12px}
+@media(max-width:700px){.topbar{flex-wrap:wrap;padding:10px 0}.top-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 52px)}.top-actions #todayLabel{display:inline-block;font-size:10px;white-space:normal;text-align:right;max-width:190px;line-height:1.35}.clock-label{font-size:11px!important}.stat-icon{flex-basis:38px}}
+
+.driver-access{text-align:center;margin:16px 0 0}.driver-access a{color:#245b91;font-weight:750;text-decoration:none}.driver-access a:hover{text-decoration:underline}
