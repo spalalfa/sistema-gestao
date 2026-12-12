@@ -88,3 +88,26 @@ ATUALIZAÇÃO — DEMISSÕES, AUSÊNCIAS DIÁRIAS E FÉRIAS POR MÊS
 - A data prevista de término é calculada a partir da DATA DE INÍCIO DO AVISO.
 - Férias programadas são agrupadas por mês, com a quantidade e a relação de funcionários.
 - Para banco existente, execute MIGRACAO_AUSENCIAS_DIARIAS.sql no Supabase. Para banco novo, SETUP_FINAL.sql já inclui a tabela.
+
+
+ATUALIZAÇÃO — FÉRIAS, FALTAS, ATESTADOS E VISÃO GERAL (DEZ/2026)
+- Férias: campo ORDEM DE SAÍDA e classificação por prioridade (menor número primeiro), data mais próxima, data mais distante ou nome.
+- Funcionários: tempo de serviço passa a considerar a DATA DE DEMISSÃO quando preenchida, em vez de continuar contando até a data atual.
+- Ausências diárias: ao salvar um registro do tipo ATESTADO para o mesmo funcionário e data da ausência, a ausência diária correspondente é removida automaticamente.
+- Faltas: painel QUEM FALTOU NO MÊS lista os funcionários e as datas das faltas no mês atual.
+- Visão Geral: card FUNCIONÁRIOS foi movido para o início; o indicador do mês anterior considera registros de falta e atestado e possui botão VER DETALHES com tipo e data do registro.
+- Cabeçalho: relógio digital atualizado a cada segundo em todas as telas.
+- Barra horizontal fixa no rodapé permanece disponível em todas as telas do sistema.
+
+MIGRAÇÃO NECESSÁRIA PARA BANCO EXISTENTE
+- Execute MIGRACAO_ORDEM_SAIDA_FERIAS.sql no SQL Editor do Supabase antes de publicar esta versão.
+- Em banco novo, a coluna ordem_saida também é criada pelo SETUP_FINAL.sql atualizado.
+- Publique index.html, styles.css e app.js no repositório.
+
+ATUALIZAÇÃO V4 — CONTROLE DE AFASTAMENTO INSS
+1. Execute MIGRACAO_CONTROLE_AFASTAMENTO_INSS.sql no SQL Editor do Supabase.
+2. Na aba Atestados, use o botão “CONTINUA EM AFASTAMENTO?” quando o funcionário permanecer afastado após a previsão de retorno.
+3. Quando o funcionário voltar, use “REGISTRAR RETORNO” e informe a data efetiva. O histórico permanece salvo e passa a indicar a data de retorno e a duração total do afastamento.
+4. O filtro por função está disponível na aba Atestados.
+5. Nas linhas dos funcionários e registros relacionados, o sistema apresenta o status de afastamento, dias afastado, previsão de retorno ultrapassada ou data de retorno efetiva.
+6. A Visão Geral identifica o mês anterior pelo nome e ano, com indicadores verdes para funcionários sem faltas/atestados e vermelhos para funcionários com pelo menos um registro, sem duplicar pessoas.

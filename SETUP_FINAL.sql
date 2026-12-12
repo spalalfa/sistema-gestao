@@ -398,3 +398,9 @@ create policy "authenticated update" on public.ausencias_diarias for update to a
 create policy "authenticated delete" on public.ausencias_diarias for delete to authenticated using (true);
 grant select, insert, update, delete on public.ausencias_diarias to authenticated;
 notify pgrst, 'reload schema';
+
+
+-- CLASSIFICAÇÃO DA ORDEM DE SAÍDA DAS FÉRIAS
+ALTER TABLE public.lancamentos_ferias ADD COLUMN IF NOT EXISTS ordem_saida integer;
+COMMENT ON COLUMN public.lancamentos_ferias.ordem_saida IS 'Prioridade/ordem de saída para programação das férias; menor número sai primeiro.';
+notify pgrst, 'reload schema';
