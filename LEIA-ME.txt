@@ -142,3 +142,12 @@ ATUALIZAÇÃO — PORTAL DO MOTORISTA E RELATÓRIOS DA FROTA
 4. No painel administrativo, Frota > Abastecimentos mostra os lançamentos pendentes para conferência. O administrador pode marcar como CONFERIDO ou RECUSADO.
 5. Em Frota > Relatórios, consulte quilometragem, custos, eficiência km/L e classificação dos motoristas. Os filtros permitem período, veículo e motorista; a classificação pode ser ordenada por custo, quilometragem, eficiência ou nome.
 6. A eficiência utiliza as médias km/L já cadastradas nos abastecimentos. Quando não houver média, o relatório apresenta uma estimativa baseada na quilometragem de viagens fechadas e litros informados. Para resultados mais precisos, mantenha litros e média preenchidos nos registros de abastecimento.
+
+
+ATUALIZAÇÃO - PROPRIEDADE, ACESSO DE FUNCIONÁRIOS E ABASTECIMENTO DE MÁQUINAS
+1. Execute primeiro MIGRACAO_PORTAL_MOTORISTAS.sql (caso ainda não tenha executado).
+2. Execute MIGRACAO_PROPRIEDADE_ACESSO_EQUIPAMENTOS.sql no SQL Editor do Supabase.
+3. Publique todos os arquivos HTML, CSS e JS atualizados.
+4. No cadastro do funcionário, marque ACESSO AO PORTAL DA FROTA = SIM para liberar um funcionário que não tenha função de motorista. A senha inicial será os quatro primeiros dígitos do CPF e deverá ser alterada no primeiro acesso.
+5. No cadastro do veículo, selecione PRÓPRIO ou TERCEIROS.
+6. Abastecimentos de máquinas enviados pelo portal aparecem pendentes em Equipamentos > Abastecimentos. O administrador informa os litros no botão INFORMA LITROS; o registro passa a CONFERIDO e entra nos relatórios.

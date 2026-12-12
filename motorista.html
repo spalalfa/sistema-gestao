@@ -23,8 +23,9 @@
     <section id="portal" class="hidden">
       <div class="welcome panel"><div><span class="eyebrow">BEM-VINDO(A)</span><h1 id="driverName">Motorista</h1><p>Escolha uma ação para continuar.</p></div><button id="logout" class="secondary">SAIR</button></div>
       <div class="action-chooser">
-        <button type="button" class="action-card trip-action" id="openTrip"><span class="action-icon">↗</span><strong>LANÇAR VIAGEM</strong><small>Registrar saída ou retorno do veículo</small></button>
-        <button type="button" class="action-card fuel-action" id="openFuel"><span class="action-icon">⛽</span><strong>LANÇAR ABASTECIMENTO</strong><small>Informar quilometragem e valor abastecido</small></button>
+        <button type="button" class="action-card trip-action" id="openTrip"><span class="action-icon">↗</span><strong>VIAGEM</strong><small>Registrar saída ou retorno do veículo</small></button>
+        <button type="button" class="action-card fuel-action" id="openFuel"><span class="action-icon">⛽</span><strong>ABASTECIMENTO</strong><small>Informar quilometragem e valor abastecido</small></button>
+      <button type="button" class="action-card equipment-action" id="openEquipment"><span class="action-icon">⚙</span><strong>EQUIPAMENTO</strong><small>Registrar nota de abastecimento de máquina</small></button>
       </div>
       <section class="stats" id="stats"></section>
       <section class="panel hidden" id="tripPanel">
@@ -53,6 +54,18 @@
           <label>HORA DO LANÇAMENTO<input id="fuelTime" type="time" readonly></label>
           <div class="form-actions wide"><button class="primary" type="submit" id="saveFuel">ENVIAR ABASTECIMENTO</button><p class="message" id="fuelMessage"></p></div>
           <p class="muted wide">A data e a hora são preenchidas automaticamente pelo celular. O abastecimento ficará pendente para conferência do administrativo.</p>
+        </form>
+      </section>
+      <section class="panel hidden" id="equipmentPanel">
+        <div class="section-head"><div><span class="eyebrow">ABASTECIMENTO DE MÁQUINAS</span><h2>Novo abastecimento de equipamento</h2></div><button type="button" class="secondary" id="closeEquipment">VOLTAR</button></div>
+        <form id="equipmentForm" class="form grid">
+          <label>EQUIPAMENTO / MÁQUINA *<select id="equipmentName" required><option value="">SELECIONE O EQUIPAMENTO</option></select></label>
+          <label>NÚMERO DA NOTA / CUPOM<input id="equipmentNote" maxlength="100" required placeholder="Número da nota"></label>
+          <label>VALOR DA NOTA (R$) *<input id="equipmentValue" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+          <label>DATA DO LANÇAMENTO<input id="equipmentDate" type="date" readonly></label>
+          <label>HORA DO LANÇAMENTO<input id="equipmentTime" type="time" readonly></label>
+          <div class="form-actions wide"><button class="primary" type="submit" id="saveEquipment">ENVIAR PARA CONFERÊNCIA</button><p class="message" id="equipmentMessage"></p></div>
+          <p class="muted wide">O administrativo irá conferir a nota e informar a quantidade de litros.</p>
         </form>
       </section>
       <section class="panel" id="reportPanel">
