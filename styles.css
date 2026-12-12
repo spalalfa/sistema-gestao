@@ -158,3 +158,13 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 @media(max-width:700px){.topbar{flex-wrap:wrap;padding:10px 0}.top-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 52px)}.top-actions #todayLabel{display:inline-block;font-size:10px;white-space:normal;text-align:right;max-width:190px;line-height:1.35}.clock-label{font-size:11px!important}.stat-icon{flex-basis:38px}}
 
 .driver-access{text-align:center;margin:16px 0 0}.driver-access a{color:#245b91;font-weight:750;text-decoration:none}.driver-access a:hover{text-decoration:underline}
+
+/* RELATÓRIOS DA FROTA E ABASTECIMENTOS DO PORTAL */
+.report-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.fleet-pending-panel{margin:18px 0;border-left:4px solid #d69b27}
+.fleet-pending-panel .section-head{margin-bottom:12px}
+.fleet-pending-panel .table-wrap{max-height:360px}
+#fleetReportContent .panel{margin-top:18px}
+#fleetReportContent .panel h3{margin:0 0 14px}
+@media(max-width:900px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.report-cards{grid-template-columns:1fr 1fr}.fleet-pending-panel{padding:14px}}

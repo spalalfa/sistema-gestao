@@ -133,3 +133,12 @@ PORTAL DO MOTORISTA
 5. O motorista acessa pelo endereço do site seguido de /motorista.html. Também há um link na tela de login administrativo.
 6. Os lançamentos aparecem no painel administrativo em Frota > VIAGENS DOS MOTORISTAS. Os quilômetros são calculados pela diferença entre KM RETORNO e KM SAÍDA.
 7. A opção de salvar login rápido guarda somente o CPF no dispositivo, nunca a senha.
+
+
+ATUALIZAÇÃO — PORTAL DO MOTORISTA E RELATÓRIOS DA FROTA
+1. Execute novamente MIGRACAO_PORTAL_MOTORISTAS.sql no SQL Editor do Supabase. A atualização adiciona o lançamento de abastecimento pelo motorista e os campos de vínculo/data/hora.
+2. Publique os arquivos index.html, styles.css, app.js, motorista.html, motorista.css e motorista.js.
+3. No Portal do Motorista, os dois atalhos destacados permitem lançar viagem ou abastecimento. O abastecimento registra placa, KM atual, valor e data/hora local do dispositivo, ficando com status PENDENTE.
+4. No painel administrativo, Frota > Abastecimentos mostra os lançamentos pendentes para conferência. O administrador pode marcar como CONFERIDO ou RECUSADO.
+5. Em Frota > Relatórios, consulte quilometragem, custos, eficiência km/L e classificação dos motoristas. Os filtros permitem período, veículo e motorista; a classificação pode ser ordenada por custo, quilometragem, eficiência ou nome.
+6. A eficiência utiliza as médias km/L já cadastradas nos abastecimentos. Quando não houver média, o relatório apresenta uma estimativa baseada na quilometragem de viagens fechadas e litros informados. Para resultados mais precisos, mantenha litros e média preenchidos nos registros de abastecimento.

@@ -242,3 +242,44 @@ begin
   if not found then raise exception 'Sessão expirada. Entre novamente.' using errcode='28000'; end if;
   return jsonb_build_object('nome',c.nome,'matricula',c.matricula,'trocar_senha',c.trocar_senha);
 end; $$;
+
+-- ABASTECIMENTOS INFORMADOS PELO PORTAL DO MOTORISTA
+alter table public.frota_abastecimentos add column if not exists motorista_id uuid references public.funcionarios(id);
+alter table public.frota_abastecimentos add column if not exists hora_lancamento_motorista text;
+
+create or replace function public.motorista_lancar_abastecimento(
+  p_token text, p_placa text, p_km_atual numeric, p_valor numeric, p_data date, p_hora time
+) returns uuid
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_funcionario uuid; v_nome text; v_modelo text; v_id uuid;
+begin
+  select f.id,f.nome into v_funcionario,v_nome
+  from public.motoristas_sessoes s
+  join public.funcionarios f on f.id=s.funcionario_id
+  join public.motoristas_credenciais c on c.funcionario_id=f.id
+  where s.token_hash=encode(digest(coalesce(p_token,''),'sha256'),'hex')
+    and s.expira_em>now() and c.ativo=true and c.trocar_senha=false
+    and upper(coalesce(f.situacao,'ATIVO'))='ATIVO';
+  if v_funcionario is null then raise exception 'Sessão expirada ou altere sua senha inicial antes de continuar.'; end if;
+  if p_km_atual is null or p_km_atual<0 or p_valor is null or p_valor<=0 or p_data is null or p_hora is null then
+    raise exception 'Informe quilometragem, valor, data e hora válidos.';
+  end if;
+  select modelo into v_modelo from public.frota
+   where upper(placa)=upper(trim(p_placa)) and upper(coalesce(situacao,'ATIVO'))='ATIVO';
+  if not found then raise exception 'Veículo não encontrado ou inativo.'; end if;
+  insert into public.frota_abastecimentos(
+    data_inclusao,data_abastecimento,valor,atendente,placa,veiculo,motorista,status,
+    km_atual,valor_total,observacao,motorista_id,hora_lancamento_motorista
+  ) values (
+    p_data::text,p_data::text,round(p_valor,2)::text,'PORTAL DO MOTORISTA',upper(trim(p_placa)),
+    coalesce(v_modelo,'VEÍCULO'),v_nome,'PENDENTE',p_km_atual::text,round(p_valor,2)::text,
+    'Lançado pelo motorista em '||to_char(p_data,'DD/MM/YYYY')||' às '||to_char(p_hora,'HH24:MI'),
+    v_funcionario,to_char(p_hora,'HH24:MI')
+  ) returning id into v_id;
+  update public.frota set quilometragem=greatest(coalesce(quilometragem,0),p_km_atual)
+   where upper(placa)=upper(trim(p_placa));
+  return v_id;
+end; $$;
+
+revoke all on function public.motorista_lancar_abastecimento(text,text,numeric,numeric,date,time) from public;
+grant execute on function public.motorista_lancar_abastecimento(text,text,numeric,numeric,date,time) to anon, authenticated;
