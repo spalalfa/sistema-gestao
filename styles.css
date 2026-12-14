@@ -168,3 +168,12 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 #fleetReportContent .panel h3{margin:0 0 14px}
 @media(max-width:900px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.report-cards{grid-template-columns:1fr 1fr}.fleet-pending-panel{padding:14px}}
+
+/* Ajustes de usabilidade para viagens e detalhes de faltas no celular */
+.absence-person-detail{border-top:1px solid #edf1f6;padding:12px 0;font-size:11px}
+.absence-person-detail summary{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer;list-style:none}
+.absence-person-detail summary::-webkit-details-marker{display:none}
+.absence-person-detail summary span{color:var(--muted);font-size:10px}
+.absence-person-detail[open] summary{margin-bottom:10px;color:var(--blue)}
+.absence-person-detail .absence-detail-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:#f7f9fc;border-radius:9px}
+@media(max-width:700px){.record-dialog{width:calc(100% - 12px);max-width:none;max-height:calc(100dvh - 12px);margin:auto}.record-dialog form{max-height:calc(100dvh - 12px);padding:14px}.record-dialog .dialog-head{position:sticky;top:-14px;background:#fff;padding:8px 0 13px;z-index:2}.record-dialog .dialog-actions{position:sticky;bottom:-14px;background:#fff;padding:12px 0 8px;z-index:2}.absence-person-detail .absence-detail-row{grid-template-columns:1fr}.row-actions{flex-wrap:wrap}}
