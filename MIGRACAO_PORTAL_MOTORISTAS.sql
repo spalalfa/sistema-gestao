@@ -40,7 +40,7 @@ create table if not exists public.frota_viagens (
 create index if not exists idx_frota_viagens_motorista_data on public.frota_viagens(motorista_id, data_saida desc);
 create index if not exists idx_frota_viagens_placa_data on public.frota_viagens(placa, data_saida desc);
 
--- Provisiona somente funcionários ativos cuja função contém MOTORISTA e CPF válido.
+-- Provisiona todos os funcionários com CPF válido, independentemente da função ou situação cadastral.
 -- Senha inicial: quatro primeiros dígitos do CPF; armazenada somente como hash bcrypt.
 insert into public.motoristas_credenciais(funcionario_id, cpf, senha_hash, trocar_senha, ativo)
 select f.id,
@@ -48,10 +48,13 @@ select f.id,
        crypt(left(regexp_replace(coalesce(f.cpf,''), '\D', '', 'g'), 4), gen_salt('bf')),
        true, true
 from public.funcionarios f
-where upper(coalesce(f.situacao,'ATIVO')) = 'ATIVO'
-  and upper(coalesce(f.funcao,'')) like '%MOTORISTA%'
-  and length(regexp_replace(coalesce(f.cpf,''), '\D', '', 'g')) = 11
+where length(regexp_replace(coalesce(f.cpf,''), '\D', '', 'g')) = 11
 on conflict do nothing;
+
+update public.motoristas_credenciais mc set ativo=true, atualizado_em=now()
+from public.funcionarios f
+where f.id=mc.funcionario_id
+  and length(regexp_replace(coalesce(f.cpf,''), '\D', '', 'g'))=11;
 
 create table if not exists public.motoristas_sessoes (
   token_hash text primary key,
@@ -81,7 +84,7 @@ begin
   join public.funcionarios f on f.id = mc.funcionario_id
   where mc.cpf = regexp_replace(coalesce(p_cpf,''), '\D', '', 'g')
     and mc.ativo = true
-    and upper(coalesce(f.situacao,'ATIVO')) = 'ATIVO'
+
   limit 1;
   if not found or p_senha is null or crypt(p_senha, c.senha_hash) <> c.senha_hash then
     raise exception 'CPF ou senha inválidos.' using errcode = '28000';
@@ -101,7 +104,7 @@ begin
   from public.motoristas_sessoes s join public.funcionarios f on f.id=s.funcionario_id
   join public.motoristas_credenciais c on c.funcionario_id=f.id
   where s.token_hash=encode(digest(coalesce(p_token,''),'sha256'),'hex') and s.expira_em>now()
-    and upper(coalesce(f.situacao,'ATIVO'))='ATIVO' and c.ativo=true and c.trocar_senha=false;
+    and c.ativo=true and c.trocar_senha=false;
   if not found then raise exception 'Sessão expirada. Entre novamente.' using errcode='28000'; end if;
   return jsonb_build_object('nome',c.nome,'matricula',c.matricula);
 end; $$;
@@ -141,9 +144,9 @@ begin
   from public.motoristas_sessoes s join public.funcionarios f on f.id=s.funcionario_id
   join public.motoristas_credenciais c on c.funcionario_id=f.id
   where s.token_hash=encode(digest(coalesce(p_token,''),'sha256'),'hex') and s.expira_em>now()
-    and upper(coalesce(f.situacao,'ATIVO'))='ATIVO' and c.ativo=true and c.trocar_senha=false;
+    and c.ativo=true and c.trocar_senha=false;
   if v_funcionario is null then raise exception 'Sessão expirada ou altere sua senha inicial antes de continuar.' using errcode='28000'; end if;
-  if not exists(select 1 from public.frota f where upper(f.placa)=upper(trim(p_placa)) and upper(coalesce(f.situacao,'ATIVO'))='ATIVO') then
+  if not exists(select 1 from public.frota f where upper(f.placa)=upper(trim(p_placa)) ) then
     raise exception 'Selecione um veículo ativo cadastrado na frota.';
   end if;
   if p_data_saida is null or p_hora_saida is null or p_km_saida is null or p_km_saida<0 then raise exception 'Informe todos os dados obrigatórios da saída.'; end if;
@@ -202,15 +205,13 @@ grant execute on function public.motorista_alterar_senha(text,text) to anon, aut
 -- Limpeza de sessões vencidas.
 delete from public.motoristas_sessoes where expira_em < now();
 
--- Sincroniza o acesso quando um funcionário motorista for cadastrado/alterado.
+-- Sincroniza o acesso quando qualquer funcionário for cadastrado/alterado.
 create or replace function public.motorista_sincronizar_credencial()
 returns trigger language plpgsql security definer set search_path = public, extensions as $$
 declare v_cpf text;
 begin
   v_cpf := regexp_replace(coalesce(new.cpf,''), '\D', '', 'g');
-  if upper(coalesce(new.situacao,'ATIVO'))='ATIVO'
-     and upper(coalesce(new.funcao,'')) like '%MOTORISTA%'
-     and length(v_cpf)=11 then
+  if length(v_cpf)=11 then
     insert into public.motoristas_credenciais(funcionario_id,cpf,senha_hash,trocar_senha,ativo)
     values(new.id,v_cpf,crypt(left(v_cpf,4),gen_salt('bf')),true,true)
     on conflict (funcionario_id) do update set
@@ -225,7 +226,7 @@ begin
 end; $$;
 drop trigger if exists trg_motorista_sincronizar_credencial on public.funcionarios;
 create trigger trg_motorista_sincronizar_credencial
-after insert or update of cpf,funcao,situacao on public.funcionarios
+after insert or update of cpf on public.funcionarios
 for each row execute function public.motorista_sincronizar_credencial();
 
 -- A senha inicial precisa ser trocada antes de liberar operações no portal.
@@ -238,7 +239,7 @@ begin
   join public.funcionarios f on f.id=s.funcionario_id
   join public.motoristas_credenciais mc on mc.funcionario_id=f.id
   where s.token_hash=encode(digest(coalesce(p_token,''),'sha256'),'hex') and s.expira_em>now()
-    and upper(coalesce(f.situacao,'ATIVO'))='ATIVO' and mc.ativo=true;
+    and mc.ativo=true;
   if not found then raise exception 'Sessão expirada. Entre novamente.' using errcode='28000'; end if;
   return jsonb_build_object('nome',c.nome,'matricula',c.matricula,'trocar_senha',c.trocar_senha);
 end; $$;
@@ -259,7 +260,7 @@ begin
   join public.motoristas_credenciais c on c.funcionario_id=f.id
   where s.token_hash=encode(digest(coalesce(p_token,''),'sha256'),'hex')
     and s.expira_em>now() and c.ativo=true and c.trocar_senha=false
-    and upper(coalesce(f.situacao,'ATIVO'))='ATIVO';
+;
   if v_funcionario is null then raise exception 'Sessão expirada ou altere sua senha inicial antes de continuar.'; end if;
   if p_km_atual is null or p_km_atual<0 or p_valor is null or p_valor<=0 or p_data is null or p_hora is null then
     raise exception 'Informe quilometragem, valor, data e hora válidos.';
