@@ -151,3 +151,7 @@ ATUALIZAÇÃO - PROPRIEDADE, ACESSO DE FUNCIONÁRIOS E ABASTECIMENTO DE MÁQUINA
 4. No cadastro do funcionário, marque ACESSO AO PORTAL DA FROTA = SIM para liberar um funcionário que não tenha função de motorista. A senha inicial será os quatro primeiros dígitos do CPF e deverá ser alterada no primeiro acesso.
 5. No cadastro do veículo, selecione PRÓPRIO ou TERCEIROS.
 6. Abastecimentos de máquinas enviados pelo portal aparecem pendentes em Equipamentos > Abastecimentos. O administrador informa os litros no botão INFORMA LITROS; o registro passa a CONFERIDO e entra nos relatórios.
+
+
+ATUALIZAÇÃO 16/12/2026 — CADASTRO DE FROTA E PORTAL
+Antes de publicar esta versão, execute no SQL Editor do Supabase o arquivo MIGRACAO_FROTA_CAMPOS_NOVOS.sql. Ele cria os novos campos do cadastro de frota e restringe a lista do portal de abastecimento às máquinas classificadas como “MÁQUINAS”.
