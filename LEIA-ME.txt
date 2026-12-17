@@ -155,3 +155,22 @@ ATUALIZAÇÃO - PROPRIEDADE, ACESSO DE FUNCIONÁRIOS E ABASTECIMENTO DE MÁQUINA
 
 ATUALIZAÇÃO 16/12/2026 — CADASTRO DE FROTA E PORTAL
 Antes de publicar esta versão, execute no SQL Editor do Supabase o arquivo MIGRACAO_FROTA_CAMPOS_NOVOS.sql. Ele cria os novos campos do cadastro de frota e restringe a lista do portal de abastecimento às máquinas classificadas como “MÁQUINAS”.
+
+
+ATUALIZAÇÃO — PERMISSÕES POR USUÁRIO E TEMA VISUAL (17/12/2026)
+1. Faça backup do banco Supabase antes da migração.
+2. Execute MIGRACAO_PERMISSOES.sql no SQL Editor do Supabase DEPOIS das demais migrações/tabelas já existentes. O SQL cadastra os usuários Auth existentes como CONSULTA por padrão e reconhece claudio.aquino@gmail.com como administrador principal.
+3. Publique index.html, styles.css e app.js.
+4. Para habilitar a criação de usuários pelo painel, publique a Edge Function incluída em supabase/functions/admin-create-user usando Supabase CLI: supabase functions deploy admin-create-user. Configure os secrets SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY no projeto (a service_role fica somente nos secrets da função, NUNCA no navegador).
+5. Depois de entrar com claudio.aquino@gmail.com, abra USUÁRIOS E PERMISSÕES. Crie usuários com e-mail e senha inicial e selecione CONSULTA ou UNIDADE DE MARÍLIA. A conta principal é protegida e não pode ser rebaixada pelo painel.
+
+PERFIS
+- CONSULTA: visualiza os módulos e relatórios, sem operações de gravação.
+- UNIDADE DE MARÍLIA: inclui e altera registros, sem excluir e sem administrar usuários.
+- ADMINISTRADOR PRINCIPAL: claudio.aquino@gmail.com; acesso total, gerenciamento de usuários e permissões.
+
+IMPORTANTE
+- O SQL de permissões substitui as políticas RLS existentes nas tabelas públicas de dados para impor os três níveis no banco. Execute-o após todas as migrações existentes.
+- O portal do motorista continua usando suas funções RPC próprias; teste login e lançamento de viagem/abastecimento do portal após a migração.
+- A criação de usuário pelo painel depende da Edge Function publicada. A função usa a chave service_role apenas no ambiente seguro do Supabase.
+- Usuários já existentes no Supabase recebem perfil CONSULTA inicialmente; o administrador pode promovê-los para UNIDADE DE MARÍLIA.

@@ -35,6 +35,7 @@
         <button class="nav-item" data-page="epiCatalog">▤ <span>Catálogo de EPI’s</span></button>
         <button class="nav-item" data-page="fleet">▣ <span>Frota</span></button>
         <button class="nav-item" data-page="equipment">⚙ <span>Equipamentos</span></button>
+        <button class="nav-item admin-only hidden" data-page="access">♙ <span>Usuários e permissões</span></button>
 
       </nav>
       <div class="sidebar-bottom"><span class="status-dot"></span> Conectado ao Supabase</div>
@@ -43,7 +44,7 @@
       <header class="topbar">
         <button id="menuToggle" class="icon-btn" aria-label="Abrir menu">☰</button>
         <div><p class="eyebrow">PAINEL ADMINISTRATIVO</p><h2 id="pageTitle">Visão geral</h2></div>
-        <div class="top-actions"><span id="todayLabel"></span><span id="clockLabel" class="clock-label" aria-label="Horário atual">00:00:00</span><button id="bellBtn" class="icon-btn bell" title="Avisos e vencimentos" aria-label="Avisos">🔔<span id="bellCount" class="bell-count hidden"></span></button><button id="themeBtn" class="icon-btn" title="Modo claro/escuro" aria-label="Alternar tema">☾</button><button id="logoutBtn" class="secondary">SAIR</button></div>
+        <div class="top-actions"><span id="accessRole" class="access-role"></span><span id="todayLabel"></span><span id="clockLabel" class="clock-label" aria-label="Horário atual">00:00:00</span><button id="bellBtn" class="icon-btn bell" title="Avisos e vencimentos" aria-label="Avisos">🔔<span id="bellCount" class="bell-count hidden"></span></button><button id="themeBtn" class="icon-btn" title="Modo claro/escuro" aria-label="Alternar tema">☾</button><button id="logoutBtn" class="secondary">SAIR</button></div>
       </header>
       <div id="notice" class="notice hidden"></div>
       <section id="pageContent"></section>

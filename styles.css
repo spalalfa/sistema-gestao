@@ -174,3 +174,27 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 .field-disabled textarea,.field-disabled input,.field-disabled select{cursor:not-allowed}
 
 .password-field{display:flex;align-items:stretch;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{border:1px solid var(--border,#d7deea);border-radius:10px;background:transparent;padding:0 12px;font-size:11px;font-weight:700;cursor:pointer;color:inherit}.stat-card-button{width:100%;text-align:left;cursor:pointer;font:inherit}.stat-card-button:focus-visible,.password-toggle:focus-visible{outline:3px solid #4d9cff;outline-offset:2px}
+
+/* Identidade visual refinada e superfícies consistentes no modo escuro */
+:root{--bg:#f2f5fa;--panel:#fff;--surface:#f7f9fc;--surface-2:#edf2f8;--ink:#17263c;--muted:#66758a;--line:#dce4ee;--blue:#1769c2}
+.panel,.stat-card,.record-dialog,.absence-detail,.absence-detail-row,.experience-list>div,.notice-overview .experience-person{background:var(--panel);color:var(--ink);border-color:var(--line)}
+[data-theme=dark]{--bg:#081321;--panel:#111f32;--surface:#14243a;--surface-2:#192b43;--ink:#e8f0fb;--muted:#9aadc5;--line:#2a3d57;--blue:#68adff;--white:#111f32}
+[data-theme=dark] body,[data-theme=dark] .app-shell,[data-theme=dark] .main{background:var(--bg);color:var(--ink)}
+[data-theme=dark] .panel,[data-theme=dark] .stat-card,[data-theme=dark] .record-dialog,[data-theme=dark] .absence-detail,[data-theme=dark] .absence-detail-row,[data-theme=dark] .absence-detail-row>div span,[data-theme=dark] .experience-list>div,[data-theme=dark] .notice-overview .experience-person,[data-theme=dark] .page-toolbar,[data-theme=dark] .epi-action-panel,[data-theme=dark] .fleet-pending-panel{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[data-theme=dark] .data-table,[data-theme=dark] .table-wrap{background:var(--panel);color:var(--ink)}
+[data-theme=dark] .data-table td{color:var(--ink);background:transparent}
+[data-theme=dark] .data-table tr:hover td,[data-theme=dark] .activity-row:hover{background:#1a304b}
+[data-theme=dark] .muted,[data-theme=dark] .count-info,[data-theme=dark] .data-table small{color:var(--muted)}
+[data-theme=dark] .absence-detail-row>div span,[data-theme=dark] .experience-list>div{background:var(--surface)}
+[data-theme=dark] .previous-status-ok{background:#102c29!important;border-color:#236b57!important}
+[data-theme=dark] .previous-status-alert{background:#321d29!important;border-color:#75404b!important}
+[data-theme=dark] .alert-bullet.sev2,[data-theme=dark] .alert-bullet.sev1,[data-theme=dark] .alert-bullet.sev0,[data-theme=dark] .alert-bullet.ok{color:var(--ink)}
+[data-theme=dark] #fixedXScroll{background:#17283e;border-color:#304761}[data-theme=dark] #fixedXScroll::-webkit-scrollbar-thumb{background:#68809e}
+[data-theme=dark] .login-card{background:#111f32;color:#e8f0fb;border-color:#2a3d57}[data-theme=dark] .login-card .muted{color:#9aadc5}
+.access-role{font-size:10px;font-weight:800;letter-spacing:.06em;padding:8px 10px;border:1px solid var(--line);border-radius:999px;color:var(--blue);background:var(--panel);white-space:nowrap}
+.access-admin{padding:22px}.access-admin h2{margin:0 0 6px}.access-form{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;align-items:end;margin:18px 0 24px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.access-form label{display:grid;gap:6px;font-size:10px;font-weight:800;color:var(--muted)}.access-form input,.access-form select{width:100%;min-width:0}.access-form .message{grid-column:1/-1;margin:0}.admin-only{display:none}.admin-only:not(.hidden){display:flex}
+[data-role="consulta"] #pageContent [data-edit],[data-role="consulta"] #pageContent [data-delete],[data-role="consulta"] #pageContent [data-medical-return],[data-role="consulta"] #pageContent [data-medical-continue],[data-role="consulta"] #pageContent [data-equipment-liters],[data-role="consulta"] #pageContent [data-fuel-approve],[data-role="consulta"] #pageContent [data-fuel-reject],[data-role="consulta"] #pageContent [data-quick]{display:none!important}
+[data-role="consulta"] #pageContent #addRecord,[data-role="consulta"] #pageContent #epiImportBtn,[data-role="consulta"] #pageContent #epiMatrixBtn{display:none!important}
+[data-role="operador"] #pageContent [data-delete]{display:none!important}
+@media(max-width:900px){.access-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.access-form{grid-template-columns:1fr}.access-admin{padding:14px}.access-role{font-size:9px;padding:6px}}
