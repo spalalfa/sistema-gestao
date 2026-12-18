@@ -159,6 +159,7 @@ do $$ declare t text; c text; begin
   alter table public.frota_abastecimentos add column if not exists valor text;
   alter table public.frota_abastecimentos add column if not exists atendente text;
   alter table public.frota_abastecimentos add column if not exists placa text;
+alter table public.frota_abastecimentos add column if not exists propriedade text;
   alter table public.frota_abastecimentos add column if not exists veiculo text;
   alter table public.frota_abastecimentos add column if not exists motorista text;
   alter table public.frota_abastecimentos add column if not exists status text;
@@ -404,3 +405,8 @@ notify pgrst, 'reload schema';
 ALTER TABLE public.lancamentos_ferias ADD COLUMN IF NOT EXISTS ordem_saida integer;
 COMMENT ON COLUMN public.lancamentos_ferias.ordem_saida IS 'Prioridade/ordem de saída para programação das férias; menor número sai primeiro.';
 notify pgrst, 'reload schema';
+
+-- Campos adicionais de aviso prévio e abastecimento (dezembro/2026)
+alter table public.desligamentos add column if not exists tempo_servico text;
+alter table public.desligamentos add column if not exists data_ultimo_dia_trabalho date;
+alter table public.frota_abastecimentos add column if not exists propriedade text;

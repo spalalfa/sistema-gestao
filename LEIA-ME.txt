@@ -174,3 +174,10 @@ IMPORTANTE
 - O portal do motorista continua usando suas funções RPC próprias; teste login e lançamento de viagem/abastecimento do portal após a migração.
 - A criação de usuário pelo painel depende da Edge Function publicada. A função usa a chave service_role apenas no ambiente seguro do Supabase.
 - Usuários já existentes no Supabase recebem perfil CONSULTA inicialmente; o administrador pode promovê-los para UNIDADE DE MARÍLIA.
+
+
+ATUALIZAÇÃO 18/12/2026 — DEMISSÕES, ABASTECIMENTO E ADVERTÊNCIAS
+1. Execute MIGRACAO_DEMISSOES_ABASTECIMENTO_DEZEMBRO_2026.sql no SQL Editor do Supabase.
+2. Publique os arquivos atualizados do projeto.
+3. Em Demissões, o último dia de trabalho é calculado como início do aviso + 22 dias quando a forma for REDUÇÃO DE 7 DIAS.
+4. Em Abastecimentos, Média = KM rodado ÷ Litros; Valor total = Litros × Preço/Litro.

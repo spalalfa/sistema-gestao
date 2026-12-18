@@ -9,9 +9,11 @@ create table if not exists public.desligamentos (
   matricula text,
   funcao text,
   admissao date,
+  tempo_servico text,
   tipo_aviso text,
   modalidade_aviso text,
   data_inicio date,
+  data_ultimo_dia_trabalho date,
   data_fim_aviso date,
   motivo_dispensa text,
   observacao text
@@ -21,9 +23,11 @@ alter table public.desligamentos add column if not exists funcionario text;
 alter table public.desligamentos add column if not exists matricula text;
 alter table public.desligamentos add column if not exists funcao text;
 alter table public.desligamentos add column if not exists admissao date;
+alter table public.desligamentos add column if not exists tempo_servico text;
 alter table public.desligamentos add column if not exists tipo_aviso text;
 alter table public.desligamentos add column if not exists modalidade_aviso text;
 alter table public.desligamentos add column if not exists data_inicio date;
+alter table public.desligamentos add column if not exists data_ultimo_dia_trabalho date;
 alter table public.desligamentos add column if not exists data_fim_aviso date;
 alter table public.desligamentos add column if not exists motivo_dispensa text;
 alter table public.desligamentos add column if not exists observacao text;
