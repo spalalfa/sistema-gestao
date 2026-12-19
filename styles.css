@@ -198,3 +198,18 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 [data-role="operador"] #pageContent [data-delete]{display:none!important}
 @media(max-width:900px){.access-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.access-form{grid-template-columns:1fr}.access-admin{padding:14px}.access-role{font-size:9px;padding:6px}}
+
+/* Contraste reforçado dos controles no tema escuro, inclusive abas de Férias e Demissões */
+[data-theme=dark] .module-tabs button{color:#e5efff;background:#1a2d48;border-color:#496585}
+[data-theme=dark] .module-tabs button:hover,[data-theme=dark] .module-tabs button.active{background:#1769bd;color:#fff;border-color:#65adff}
+[data-theme=dark] .subtabs button{color:#c2d3e8}
+[data-theme=dark] .subtabs button.active{color:#8fc4ff;border-bottom-color:#69b2ff}
+[data-theme=dark] .primary{background:linear-gradient(100deg,#0875e8,#2698ff);color:#fff;border:1px solid #70b8ff;box-shadow:0 3px 12px #0005}
+[data-theme=dark] .secondary{background:#29415f;color:#f0f6ff;border:1px solid #607d9f}
+[data-theme=dark] .mini-btn{background:#29496d;color:#fff;border:1px solid #668db8}
+[data-theme=dark] .mini-btn.delete{background:#642a35;color:#fff;border:1px solid #c56b7b}
+[data-theme=dark] button:focus-visible,[data-theme=dark] a:focus-visible{outline:3px solid #8bc5ff;outline-offset:2px}
+[data-theme=dark] .data-table th{color:#c0d5ee}
+[data-theme=dark] .nav-item{color:#d4e3f7}
+[data-theme=dark] .nav-label{color:#a9c6e8}
+[data-theme=dark] .module-tabs button.active{color:#fff;background:#1769bd;border-color:#65adff}

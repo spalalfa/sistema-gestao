@@ -196,3 +196,10 @@ IMPORTAÇÃO HISTÓRICA DE ABASTECIMENTOS (DEZ/2026)
 - A coluna REGISTRO recebe numeração sequencial de 1 a 310, ordenada por data do abastecimento (mais antigo primeiro).
 - O número original do TXT é preservado em registro_origem; KM INICIAL é preservado em km_inicial e KM ATUAL recebe a leitura final.
 - Depois, publique o app.js atualizado junto com index.html e styles.css.
+
+
+IMPORTAÇÃO DE ABASTECIMENTOS DE EQUIPAMENTOS
+1. Execute IMPORTAR_ABASTECIMENTOS_EQUIPAMENTOS.sql no SQL Editor do Supabase.
+2. Publique o app.js e styles.css atualizados.
+3. A aba Equipamentos > Abastecimentos passa a exibir os campos e filtros alinhados à aba Frota, com registro sequencial.
+O número original do arquivo fica preservado em registro_origem.
