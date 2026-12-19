@@ -181,3 +181,10 @@ ATUALIZAÇÃO 18/12/2026 — DEMISSÕES, ABASTECIMENTO E ADVERTÊNCIAS
 2. Publique os arquivos atualizados do projeto.
 3. Em Demissões, o último dia de trabalho é calculado como início do aviso + 22 dias quando a forma for REDUÇÃO DE 7 DIAS.
 4. Em Abastecimentos, Média = KM rodado ÷ Litros; Valor total = Litros × Preço/Litro.
+
+ATUALIZAÇÃO — FÉRIAS E PRESENÇA DE USUÁRIOS
+1. Execute MIGRACAO_FERIAS_LOGIN_180_DIAS.sql no SQL Editor do Supabase.
+2. Publique os arquivos atualizados do sistema.
+3. Na tela Férias, use “GERAR TERMO PDF” no registro desejado. A janela de impressão abrirá; selecione “Salvar como PDF”. O documento segue o modelo anexado e utiliza os dados gravados no sistema.
+4. O aviso de planejamento aparece na área de avisos quando a data calculada de 180 dias antes do fim do período aquisitivo está no intervalo de alerta.
+5. O painel Usuários e permissões mostra ONLINE quando houve atividade nos últimos 3 minutos, além do último login e da última atividade. Fechar o navegador sem sair é detectado como OFFLINE após esse prazo.
