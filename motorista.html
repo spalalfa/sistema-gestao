@@ -59,7 +59,7 @@
       <section class="panel hidden" id="equipmentPanel">
         <div class="section-head"><div><span class="eyebrow">ABASTECIMENTO DE MÁQUINAS</span><h2>Novo abastecimento de equipamento</h2></div><button type="button" class="secondary" id="closeEquipment">VOLTAR</button></div>
         <form id="equipmentForm" class="form grid">
-          <label>EQUIPAMENTO / MÁQUINA *<select id="equipmentName" required><option value="" selected>MÁQUINAS — SELECIONE O EQUIPAMENTO</option></select></label>
+          <label>EQUIPAMENTO / MÁQUINA<select id="equipmentName" disabled><option value="MÁQUINAS" selected>MÁQUINAS</option></select></label>
           <label>NÚMERO DA NOTA / CUPOM<input id="equipmentNote" maxlength="100" required placeholder="Número da nota"></label>
           <label>VALOR DA NOTA (R$) *<input id="equipmentValue" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
           <label>DATA DO LANÇAMENTO<input id="equipmentDate" type="date" readonly></label>

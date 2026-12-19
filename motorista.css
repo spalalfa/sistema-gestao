@@ -13,3 +13,10 @@
 .equipment-action{background:linear-gradient(125deg,#75511a,#b88632);color:#fff}
 @media(max-width:760px){.action-chooser{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.action-chooser{grid-template-columns:1fr}}
+
+/* Viagens ainda não finalizadas ficam destacadas para facilitar o retorno. */
+#report tr.trip-open-row td{background:#fff0f0;color:#9f1d1d;border-bottom-color:#f4caca}
+#report tr.trip-open-row td:first-child{box-shadow:inset 4px 0 0 #dc2626}
+#report tr.trip-open-row .pill.open{background:#dc2626;color:#fff}
+#report tr.trip-open-row .row-btn{background:#b91c1c;color:#fff}
+#equipmentName:disabled{opacity:1;background:#eef2f7;color:#24364b;font-weight:800;cursor:not-allowed}

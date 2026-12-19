@@ -210,3 +210,9 @@ ATUALIZAÇÃO DO FORMULÁRIO DE ABASTECIMENTOS DE EQUIPAMENTOS
 2. Publique o app.js atualizado.
 3. O formulário de Equipamentos passa a seguir o mesmo padrão da Frota, com seleção suspensa dos equipamentos cadastrados e ativos. Ao selecionar um equipamento, o modelo/descrição é preenchido automaticamente.
 4. Atualize a página do sistema no navegador.
+
+ATUALIZAÇÃO — PADRÃO MÁQUINAS E PORTAL DO MOTORISTA
+- No cadastro de Equipamentos, a categoria EQUIPAMENTO/MÁQUINA deixa de ser solicitada; todo novo cadastro é salvo automaticamente como MÁQUINAS.
+- No Portal do Motorista, o campo de categoria aparece fixo e desabilitado como MÁQUINAS.
+- Viagens em aberto ficam destacadas em vermelho nos relatórios. Ao clicar em INFORMAR RETORNO, o portal leva diretamente ao formulário de retorno.
+- Execute MIGRACAO_PADRAO_MAQUINAS_PORTAL_RETORNO.sql no Supabase e publique os arquivos atualizados.
