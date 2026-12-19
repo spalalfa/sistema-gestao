@@ -188,3 +188,11 @@ ATUALIZAÇÃO — FÉRIAS E PRESENÇA DE USUÁRIOS
 3. Na tela Férias, use “GERAR TERMO PDF” no registro desejado. A janela de impressão abrirá; selecione “Salvar como PDF”. O documento segue o modelo anexado e utiliza os dados gravados no sistema.
 4. O aviso de planejamento aparece na área de avisos quando a data calculada de 180 dias antes do fim do período aquisitivo está no intervalo de alerta.
 5. O painel Usuários e permissões mostra ONLINE quando houve atividade nos últimos 3 minutos, além do último login e da última atividade. Fechar o navegador sem sair é detectado como OFFLINE após esse prazo.
+
+
+IMPORTAÇÃO HISTÓRICA DE ABASTECIMENTOS (DEZ/2026)
+- Abra o Supabase > SQL Editor e execute IMPORTAR_ABASTECIMENTOS.sql uma única vez (o script pode ser reexecutado sem duplicar os registros importados).
+- O script importa 310 registros para frota_abastecimentos.
+- A coluna REGISTRO recebe numeração sequencial de 1 a 310, ordenada por data do abastecimento (mais antigo primeiro).
+- O número original do TXT é preservado em registro_origem; KM INICIAL é preservado em km_inicial e KM ATUAL recebe a leitura final.
+- Depois, publique o app.js atualizado junto com index.html e styles.css.
