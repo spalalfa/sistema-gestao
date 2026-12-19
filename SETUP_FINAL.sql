@@ -275,6 +275,10 @@ alter table public.frota_abastecimentos add column if not exists propriedade tex
   alter table public.equipamentos_abastecimentos add column if not exists verba text;
   alter table public.equipamentos_abastecimentos add column if not exists combustivel text;
   alter table public.equipamentos_abastecimentos add column if not exists tanque_cheio text;
+  alter table public.equipamentos_abastecimentos add column if not exists propriedade text;
+  alter table public.equipamentos_abastecimentos add column if not exists km_inicial text;
+  alter table public.equipamentos_abastecimentos add column if not exists km_atual text;
+  alter table public.equipamentos_abastecimentos add column if not exists km_rodado text;
   alter table public.equipamentos_abastecimentos add column if not exists litros text;
   alter table public.equipamentos_abastecimentos add column if not exists preco_litro text;
   alter table public.equipamentos_abastecimentos add column if not exists valor_total text;

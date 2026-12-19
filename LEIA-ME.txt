@@ -203,3 +203,10 @@ IMPORTAÇÃO DE ABASTECIMENTOS DE EQUIPAMENTOS
 2. Publique o app.js e styles.css atualizados.
 3. A aba Equipamentos > Abastecimentos passa a exibir os campos e filtros alinhados à aba Frota, com registro sequencial.
 O número original do arquivo fica preservado em registro_origem.
+
+
+ATUALIZAÇÃO DO FORMULÁRIO DE ABASTECIMENTOS DE EQUIPAMENTOS
+1. Execute ATUALIZAR_FORM_ABASTECIMENTOS_EQUIPAMENTOS.sql no SQL Editor do Supabase.
+2. Publique o app.js atualizado.
+3. O formulário de Equipamentos passa a seguir o mesmo padrão da Frota, com seleção suspensa dos equipamentos cadastrados e ativos. Ao selecionar um equipamento, o modelo/descrição é preenchido automaticamente.
+4. Atualize a página do sistema no navegador.
