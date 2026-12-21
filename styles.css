@@ -213,3 +213,7 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 [data-theme=dark] .nav-item{color:#d4e3f7}
 [data-theme=dark] .nav-label{color:#a9c6e8}
 [data-theme=dark] .module-tabs button.active{color:#fff;background:#1769bd;border-color:#65adff}
+
+/* Ajustes de legibilidade do nome do usuário no cabeçalho */
+#greetingLabel{font-size:1.05rem;font-weight:800;letter-spacing:.01em;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){#greetingLabel{font-size:.92rem;max-width:180px}}
