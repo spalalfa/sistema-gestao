@@ -216,3 +216,8 @@ ATUALIZAÇÃO — PADRÃO MÁQUINAS E PORTAL DO MOTORISTA
 - No Portal do Motorista, o campo de categoria aparece fixo e desabilitado como MÁQUINAS.
 - Viagens em aberto ficam destacadas em vermelho nos relatórios. Ao clicar em INFORMAR RETORNO, o portal leva diretamente ao formulário de retorno.
 - Execute MIGRACAO_PADRAO_MAQUINAS_PORTAL_RETORNO.sql no Supabase e publique os arquivos atualizados.
+
+ATUALIZAÇÃO DE 22/12/2026 — AJUSTES DE PONTOS E EQUIPAMENTOS
+Antes de utilizar a versão mais recente, execute no SQL Editor do Supabase o arquivo:
+MIGRACAO_AJUSTES_PONTOS_E_EQUIPAMENTOS.sql
+Ele adiciona os campos de propriedade/data de inclusão ao cadastro de equipamentos e cria a tabela da aba Ajustes de Pontos e Abono com as permissões de acesso.
