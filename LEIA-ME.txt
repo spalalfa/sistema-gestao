@@ -221,3 +221,14 @@ ATUALIZAÇÃO DE 22/12/2026 — AJUSTES DE PONTOS E EQUIPAMENTOS
 Antes de utilizar a versão mais recente, execute no SQL Editor do Supabase o arquivo:
 MIGRACAO_AJUSTES_PONTOS_E_EQUIPAMENTOS.sql
 Ele adiciona os campos de propriedade/data de inclusão ao cadastro de equipamentos e cria a tabela da aba Ajustes de Pontos e Abono com as permissões de acesso.
+
+
+ATUALIZAÇÃO 23/12/2026
+Antes de publicar esta versão, execute no SQL Editor do Supabase:
+MIGRACAO_OUTROS_AFASTAMENTOS_BANCO_HORAS_FORNECEDORES.sql
+
+Esta migração cria as tabelas de Outros Afastamentos, Banco de Horas e Fornecedores.
+Não exclui nem substitui dados existentes.
+
+A consulta automática de CEP utiliza o serviço ViaCEP e os campos de endereço
+permanecem editáveis após o preenchimento.
