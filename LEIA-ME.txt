@@ -240,3 +240,11 @@ ATUALIZAÇÃO — AJUSTES DE RH, FORNECEDORES E COMPRAS (DEZ/2026)
 - Banco de horas: data de admissão fica bloqueada; HORAS ATUALIZADA é calculada como SALDO DE HORAS + HORAS FEITAS, usando HH:MM. SALDO e HORAS FEITAS continuam sendo os valores de entrada porque o cadastro atual não possui marcações de ponto suficientes para derivá-los automaticamente.
 - Equipamentos > Abastecimentos: propriedade é preenchida pelo equipamento selecionado e não pode ser editada. A subaba Aquisições foi retirada da navegação.
 - Observação: a tabela e estrutura de dados dos pedidos de compra estão preparadas nesta migração; a interface completa de criação/fechamento de pedidos ainda precisa ser implementada antes de disponibilizar a aba Compras aos usuários.
+
+
+MÓDULO COMPRAS — PEDIDOS E FECHAMENTO
+1. Execute MIGRACAO_COMPRAS_COMPLETA.sql no Supabase SQL Editor.
+2. Publique index.html, styles.css e app.js.
+3. Acesse a aba Compras e selecione um fornecedor cadastrado. A busca aceita nome, nome fantasia ou CNPJ.
+4. Adicione os produtos/serviços em linhas separadas; quantidade x valor unitário calcula cada total e o total do pedido.
+5. Use SALVAR PEDIDO EM ABERTO para manter o pedido em edição. Use FECHAR PEDIDO para gravar data da compra, nota fiscal, pagamento, vencimento, OP e demais dados. Pedidos fechados ficam somente para consulta.

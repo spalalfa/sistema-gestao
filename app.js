@@ -482,10 +482,97 @@ async function renderFleetReports(){
  };
  ["reportFrom","reportTo","reportVehicle","reportDriver","reportSort"].forEach(id=>$("#"+id).addEventListener("change",paint));paint();
 }
+
+// MÓDULO DE COMPRAS — pedidos em aberto com itens e fechamento financeiro.
+const purchaseState={orders:[],suppliers:[],editing:null,items:[]};
+const purchaseFmt=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function purchaseItemRow(item={},i){return `<div class="purchase-item-row" data-purchase-item="${i}">
+ <label>DESCRIÇÃO DO PRODUTO / SERVIÇO<input data-item-field="descricao" value="${escapeHTML(item.descricao||'')}" placeholder="Descrição do produto" required></label>
+ <label>MÃO DE OBRA (R$)<input data-item-field="mao_obra" type="number" min="0" step="0.01" value="${item.mao_obra??0}"></label>
+ <label>QTDE<input data-item-field="quantidade" type="number" min="0" step="0.001" value="${item.quantidade??1}" required></label>
+ <label>VALOR UNITÁRIO (R$)<input data-item-field="valor_unitario" type="number" min="0" step="0.01" value="${item.valor_unitario??''}" required></label>
+ <label>TOTAL<input data-item-field="total" value="${purchaseFmt((Number(item.quantidade)||0)*(Number(item.valor_unitario)||0)+(Number(item.mao_obra)||0))}" readonly></label>
+ <button type="button" class="mini-btn delete" data-remove-purchase-item="${i}" aria-label="Remover item">REMOVER</button>
+ </div>`}
+function purchaseSum(items){return (items||[]).reduce((a,x)=>a+(Number(x.quantidade)||0)*(Number(x.valor_unitario)||0)+(Number(x.mao_obra)||0),0)}
+async function renderPurchases(){
+ const [ordersRes,supRes]=await Promise.all([db.from('pedidos_compra').select('*').order('created_at',{ascending:false}),db.from('fornecedores').select('id,fornecedor,nome_fantasia,cnpj').order('fornecedor')]);
+ if(ordersRes.error){notify('Erro ao carregar pedidos: '+ordersRes.error.message);return} if(supRes.error){notify('Erro ao carregar fornecedores: '+supRes.error.message);return}
+ purchaseState.orders=ordersRes.data||[];purchaseState.suppliers=supRes.data||[];purchaseState.editing=null;purchaseState.items=[];
+ paintPurchases();
+}
+function paintPurchases(){
+ const open=purchaseState.orders.filter(x=>x.status==='ABERTO'),closed=purchaseState.orders.filter(x=>x.status==='FECHADO');
+ $('#pageContent').innerHTML=`<div class="purchase-summary"><article class="stat-card"><span>PEDIDOS EM ABERTO</span><b>${open.length}</b></article><article class="stat-card"><span>PEDIDOS FECHADOS</span><b>${closed.length}</b></article><article class="stat-card"><span>TOTAL EM ABERTO</span><b>${purchaseFmt(open.reduce((a,x)=>a+Number(x.valor_total||0),0))}</b></article></div>
+ <section class="panel purchase-list-panel"><div class="section-head"><div><p class="eyebrow">SUPRIMENTOS E CONTRATAÇÕES</p><h2>Pedidos de compra</h2><p class="muted">O pedido permanece em aberto até ser fechado com os dados da compra e do pagamento.</p></div><button id="newPurchase" class="primary" ${canWrite()?'':'hidden'}>＋ NOVO PEDIDO</button></div>
+ <div class="toolbar-actions purchase-filters"><input id="purchaseSearch" class="search" placeholder="Buscar fornecedor, CNPJ ou nº do pedido"><select id="purchaseStatus" class="filter"><option value="TODOS">TODOS OS PEDIDOS</option><option value="ABERTO" selected>EM ABERTO</option><option value="FECHADO">FECHADOS</option></select></div>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Nº PEDIDO</th><th>FORNECEDOR</th><th>DATA DO PEDIDO</th><th>ITENS</th><th>VALOR TOTAL</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></section>
+ <section id="purchaseEditor" class="panel purchase-editor hidden"></section>`;
+ const paintRows=()=>{const q=$('#purchaseSearch').value.trim().toLocaleUpperCase('pt-BR'),st=$('#purchaseStatus').value;const list=purchaseState.orders.filter(o=>(st==='TODOS'||o.status===st)&&(!q||`${o.fornecedor} ${o.nome_fantasia||''} ${o.cnpj||''} ${o.numero_pedido||''}`.toLocaleUpperCase('pt-BR').includes(q)));$('#purchaseRows').innerHTML=list.map(o=>`<tr><td>${escapeHTML(o.numero_pedido||'—')}</td><td><b>${escapeHTML(o.nome_fantasia||o.fornecedor)}</b><br><small>${escapeHTML(o.fornecedor||'')} · ${escapeHTML(o.cnpj||'')}</small></td><td>${fmtVal(o.data_pedido)}</td><td>${Array.isArray(o.itens)?o.itens.length:0}</td><td>${purchaseFmt(o.valor_total)}</td><td><span class="badge ${o.status==='FECHADO'?'ok':'warn'}">${o.status}</span></td><td><button class="mini-btn" data-open-purchase="${o.id}">${o.status==='ABERTO'?'ABRIR / EDITAR':'VER DETALHES'}</button></td></tr>`).join('')||'<tr><td colspan="7">Nenhum pedido encontrado.</td></tr>';};
+ $('#purchaseSearch').addEventListener('input',paintRows);$('#purchaseStatus').addEventListener('change',paintRows);paintRows();
+ $('#newPurchase')?.addEventListener('click',()=>openPurchaseEditor());
+ $('#purchaseRows').querySelectorAll('[data-open-purchase]').forEach(b=>b.addEventListener('click',()=>{const o=purchaseState.orders.find(x=>x.id===b.dataset.openPurchase);if(o)openPurchaseEditor(o)}));
+}
+function openPurchaseEditor(order=null){
+ if(!order&&!canWrite()){notify('Seu perfil não permite criar pedidos.');return}purchaseState.editing=order;purchaseState.items=Array.isArray(order?.itens)?order.itens.map(x=>({...x})):[];if(!purchaseState.items.length)purchaseState.items=[{descricao:'',mao_obra:'',quantidade:1,valor_unitario:''}];
+ const closed=order?.status==='FECHADO',readOnly=closed||!canWrite(),sup=purchaseState.suppliers;
+ const supplierOptions=sup.map(x=>`<option value="${escapeHTML(x.id)}" ${order?.fornecedor_id===x.id?'selected':''}>${escapeHTML([x.nome_fantasia,x.fornecedor,x.cnpj].filter(Boolean).join(' · '))}</option>`).join('');
+ const editor=$('#purchaseEditor');editor.classList.remove('hidden');editor.classList.toggle('purchase-readonly',readOnly);editor.innerHTML=`<div class="section-head"><div><p class="eyebrow">${order?'PEDIDO Nº '+escapeHTML(order.numero_pedido||'—'):'NOVO REGISTRO'}</p><h2>${order?'Pedido de compra':'Novo pedido de compra'}</h2><p class="muted">${closed?'Pedido fechado — consulta dos dados.':'Inclua os produtos e serviços em linhas separadas. O pedido ficará em aberto até o fechamento.'}</p></div><button type="button" id="closePurchaseEditor" class="secondary">FECHAR</button></div>
+ <form id="purchaseForm" class="purchase-form">
+ <div class="purchase-fields">
+ <label class="purchase-wide">FORNECEDOR (BUSQUE POR NOME, NOME FANTASIA OU CNPJ)<input id="purchaseSupplierSearch" list="purchaseSupplierList" placeholder="Digite para localizar o fornecedor" value="${escapeHTML(order?.nome_fantasia||order?.fornecedor||'')}" ${readOnly?'disabled':''}><datalist id="purchaseSupplierList">${sup.map(x=>`<option value="${escapeHTML([x.nome_fantasia,x.fornecedor,x.cnpj].filter(Boolean).join(' · '))}" data-id="${x.id}"></option>`).join('')}</datalist><select id="purchaseSupplier" required ${readOnly?'disabled':''}><option value="">Selecione o fornecedor cadastrado</option>${supplierOptions}</select></label>
+ <label>DATA DO PEDIDO<input name="data_pedido" type="date" value="${order?.data_pedido||new Date().toISOString().slice(0,10)}" required ${readOnly?'disabled':''}></label>
+ <label>NÚMERO DO PEDIDO<input name="numero_pedido" value="${escapeHTML(order?.numero_pedido||'')}" placeholder="Número interno" ${readOnly?'disabled':''}></label>
+ </div>
+ <div class="purchase-items-head"><div><h3>PRODUTOS E SERVIÇOS DO PEDIDO</h3><p class="muted">Cada produto ou serviço deve ocupar uma linha.</p></div>${!readOnly?'<button type="button" id="addPurchaseItem" class="secondary">＋ ADICIONAR LINHA</button>':''}</div>
+ <div id="purchaseItems">${purchaseState.items.map(purchaseItemRow).join('')}</div>
+ <div class="purchase-total"><span>VALOR TOTAL DO PEDIDO</span><b id="purchaseGrandTotal">${purchaseFmt(purchaseSum(purchaseState.items))}</b></div>
+ <div class="purchase-close-fields ${closed?'':''}"><h3>DADOS DO FECHAMENTO DA COMPRA</h3><div class="purchase-fields">
+ <label>DATA DA COMPRA<input name="data_compra" type="date" value="${order?.data_compra||''}" ${readOnly?'disabled':''}></label>
+ <label>NOTA FISCAL<input name="nota_fiscal" value="${escapeHTML(order?.nota_fiscal||'')}" ${readOnly?'disabled':''}></label>
+ <label>TIPO DE PAGAMENTO<select name="tipo_pagamento" ${readOnly?'disabled':''}><option value="">Selecione</option>${['DINHEIRO','PIX','BOLETO','CARTÃO DE DÉBITO','CARTÃO DE CRÉDITO','TRANSFERÊNCIA','FATURADO','OUTRO'].map(x=>`<option ${order?.tipo_pagamento===x?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label>DATA DE VENCIMENTO<input name="data_vencimento" type="date" value="${order?.data_vencimento||''}" ${readOnly?'disabled':''}></label>
+ <label>DIAS ATÉ O VENCIMENTO<input id="purchaseDaysDue" value="${purchaseDays(order?.data_vencimento)}" readonly></label>
+ <label>OP (ORDEM DE PAGAMENTO)<input name="ordem_pagamento" value="${escapeHTML(order?.ordem_pagamento||'')}" ${readOnly?'disabled':''}></label>
+ <label>DATA DA OP<input name="data_op" type="date" value="${order?.data_op||''}" ${readOnly?'disabled':''}></label>
+ <label>USUÁRIO QUE CADASTROU<input name="usuario_cadastro" value="${escapeHTML(order?.usuario_cadastro||state.profile?.nome||state.currentUser?.email||'')}" readonly></label>
+ <label class="purchase-wide">OBSERVAÇÃO<textarea name="observacao" rows="3" ${readOnly?'disabled':''}>${escapeHTML(order?.observacao||'')}</textarea></label>
+ </div></div>
+ ${readOnly?`<p class="purchase-closed-note">${closed?'Este pedido já foi fechado e está disponível somente para consulta.':'Seu perfil possui acesso somente para consulta.'}</p>`:`<div class="purchase-form-actions"><button type="button" id="savePurchaseOpen" class="secondary">SALVAR PEDIDO EM ABERTO</button><button type="submit" class="primary">FECHAR PEDIDO</button></div>`}
+ <p id="purchaseMessage" class="message"></p></form>`;
+ editor.scrollIntoView({behavior:'smooth',block:'start'});
+ $('#closePurchaseEditor').onclick=()=>editor.classList.add('hidden');
+ const supplierSearch=$('#purchaseSupplierSearch'),supplierSelect=$('#purchaseSupplier');supplierSearch?.addEventListener('input',()=>{const v=supplierSearch.value.trim().toLocaleUpperCase('pt-BR');if(!v){supplierSelect.value='';return}const matches=sup.filter(x=>[x.nome_fantasia,x.fornecedor,x.cnpj].some(y=>String(y||'').toLocaleUpperCase('pt-BR').includes(v)));if(matches.length===1){supplierSelect.value=matches[0].id}else if(matches.length===0){supplierSelect.value=''}});
+ supplierSelect?.addEventListener('change',()=>{const x=sup.find(y=>y.id===supplierSelect.value);if(x)supplierSearch.value=[x.nome_fantasia,x.fornecedor,x.cnpj].filter(Boolean).join(' · ')});
+ const itemsEl=$('#purchaseItems');
+ const readItems=()=>[...itemsEl.querySelectorAll('.purchase-item-row')].map(row=>({descricao:row.querySelector('[data-item-field="descricao"]').value.trim(),mao_obra:Number(row.querySelector('[data-item-field="mao_obra"]').value)||0,quantidade:Number(row.querySelector('[data-item-field="quantidade"]').value)||0,valor_unitario:Number(row.querySelector('[data-item-field="valor_unitario"]').value)||0}));
+ const refreshTotal=()=>{itemsEl.querySelectorAll('.purchase-item-row').forEach(row=>{const q=Number(row.querySelector('[data-item-field="quantidade"]').value)||0,v=Number(row.querySelector('[data-item-field="valor_unitario"]').value)||0,m=Number(row.querySelector('[data-item-field="mao_obra"]').value)||0;row.querySelector('[data-item-field="total"]').value=purchaseFmt(q*v+m)});$('#purchaseGrandTotal').textContent=purchaseFmt(purchaseSum(readItems()))};
+ itemsEl.addEventListener('input',e=>{if(e.target.matches('[data-item-field]'))refreshTotal()});
+ $('#addPurchaseItem')?.addEventListener('click',()=>{const a=readItems();a.push({descricao:'',mao_obra:'',quantidade:1,valor_unitario:''});itemsEl.innerHTML=a.map(purchaseItemRow).join('');refreshTotal()});
+ itemsEl.addEventListener('click',e=>{const b=e.target.closest('[data-remove-purchase-item]');if(!b)return;let a=readItems();a.splice(Number(b.dataset.removePurchaseItem),1);if(!a.length)a=[{descricao:'',mao_obra:'',quantidade:1,valor_unitario:''}];itemsEl.innerHTML=a.map(purchaseItemRow).join('');refreshTotal()});
+ const due=$('[name="data_vencimento"]');due?.addEventListener('change',()=>$('#purchaseDaysDue').value=purchaseDays(due.value));
+ $('#savePurchaseOpen')?.addEventListener('click',()=>savePurchase(false));
+ $('#purchaseForm').addEventListener('submit',e=>{e.preventDefault();savePurchase(true)});
+ if(readOnly){editor.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true)}
+}
+function purchaseDays(date){if(!date)return '—';const d=daysTo(date);return d<0?`VENCIDO HÁ ${-d} DIA(S)`:d===0?'VENCE HOJE':`${d} DIA(S)`}
+async function savePurchase(closeIt){
+ const form=$('#purchaseForm');if(!form)return;const msg=$('#purchaseMessage');const fd=new FormData(form);const supplier=purchaseState.suppliers.find(x=>x.id===$('#purchaseSupplier').value);if(!supplier){msg.textContent='Selecione um fornecedor cadastrado.';return}
+ const items=[...$('#purchaseItems').querySelectorAll('.purchase-item-row')].map(row=>({descricao:row.querySelector('[data-item-field="descricao"]').value.trim(),mao_obra:Number(row.querySelector('[data-item-field="mao_obra"]').value)||0,quantidade:Number(row.querySelector('[data-item-field="quantidade"]').value)||0,valor_unitario:Number(row.querySelector('[data-item-field="valor_unitario"]').value)||0}));
+ if(!items.length||items.some(x=>!x.descricao||x.quantidade<=0||x.valor_unitario<0)){msg.textContent='Informe a descrição, quantidade e valor unitário de todos os itens.';return}
+ if(closeIt){for(const k of ['data_compra','nota_fiscal','tipo_pagamento','data_vencimento'])if(!String(fd.get(k)||'').trim()){msg.textContent='Para fechar o pedido, preencha data da compra, nota fiscal, tipo de pagamento e vencimento.';return}}
+ const payload={status:closeIt?'FECHADO':'ABERTO',fornecedor_id:supplier.id,fornecedor:supplier.fornecedor,nome_fantasia:supplier.nome_fantasia||null,cnpj:supplier.cnpj||null,data_pedido:fd.get('data_pedido'),numero_pedido:String(fd.get('numero_pedido')||'').trim()||null,itens:items,valor_total:purchaseSum(items),usuario_cadastro:String(fd.get('usuario_cadastro')||state.currentUser?.email||''),updated_at:new Date().toISOString()};
+ if(closeIt)Object.assign(payload,{data_compra:fd.get('data_compra'),nota_fiscal:String(fd.get('nota_fiscal')||'').trim(),tipo_pagamento:fd.get('tipo_pagamento'),data_vencimento:fd.get('data_vencimento'),ordem_pagamento:String(fd.get('ordem_pagamento')||'').trim()||null,data_op:fd.get('data_op')||null,observacao:String(fd.get('observacao')||'').trim()||null});
+ if(!closeIt&&purchaseState.editing){Object.assign(payload,{data_compra:null,nota_fiscal:null,tipo_pagamento:null,data_vencimento:null,ordem_pagamento:null,data_op:null,observacao:null})}
+ msg.textContent='Salvando...';let q=purchaseState.editing?db.from('pedidos_compra').update(payload).eq('id',purchaseState.editing.id):db.from('pedidos_compra').insert(payload);const {error}=await q;
+ if(error){msg.textContent='Erro ao salvar: '+error.message;return}notify(closeIt?'Pedido fechado com sucesso.':'Pedido salvo em aberto.');await renderPurchases();
+}
+
 async function goPage(page){
  if(page==="access"){if(!isAdmin())return;state.page=page;document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.page===page));await renderAccessAdmin();return}
  state.page=page;document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#sidebar").classList.remove("open");
  if(page==="overview"){ $("#pageTitle").textContent="Visão geral";await fetchOverview();renderOverview();return}
+ if(page==="purchases"){state.page=page;$("#pageTitle").textContent="Compras";await renderPurchases();return}
  if(page==="fleet_reports"){state.page=page;$("#pageTitle").textContent="Frota · Relatórios";await fetchOverview();await renderFleetReports();return}
  const cfg=configs[page];if(!cfg)return;$("#pageTitle").textContent=cfg.title;await fetchOverview();await loadRecords(cfg);
 }
