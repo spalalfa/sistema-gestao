@@ -248,3 +248,10 @@ MÓDULO COMPRAS — PEDIDOS E FECHAMENTO
 3. Acesse a aba Compras e selecione um fornecedor cadastrado. A busca aceita nome, nome fantasia ou CNPJ.
 4. Adicione os produtos/serviços em linhas separadas; quantidade x valor unitário calcula cada total e o total do pedido.
 5. Use SALVAR PEDIDO EM ABERTO para manter o pedido em edição. Use FECHAR PEDIDO para gravar data da compra, nota fiscal, pagamento, vencimento, OP e demais dados. Pedidos fechados ficam somente para consulta.
+
+
+ATUALIZAÇÃO — ABA COMPRAS
+- Acesse COMPRAS pelo menu lateral, logo abaixo de FORNECEDORES.
+- A tela permite criar pedidos em aberto, adicionar produtos/serviços em linhas separadas, calcular totais e fechar pedidos com dados fiscais e de pagamento.
+- Antes de usar, execute MIGRACAO_COMPRAS_COMPLETA.sql no SQL Editor do Supabase.
+- Publique juntos index.html, app.js e styles.css.
