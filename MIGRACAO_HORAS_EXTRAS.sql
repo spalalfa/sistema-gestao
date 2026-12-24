@@ -49,3 +49,8 @@ drop policy if exists horas_extras_update_authenticated on public.horas_extras;
 create policy horas_extras_update_authenticated on public.horas_extras for update to authenticated using (true) with check (true);
 drop policy if exists horas_extras_delete_authenticated on public.horas_extras;
 create policy horas_extras_delete_authenticated on public.horas_extras for delete to authenticated using (true);
+
+-- Permite lançamento aos sábados sem intervalo de almoço.
+alter table public.horas_extras
+  alter column saida_almoco drop not null,
+  alter column entrada_almoco drop not null;
