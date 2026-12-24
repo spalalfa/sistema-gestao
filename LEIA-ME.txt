@@ -232,3 +232,11 @@ Não exclui nem substitui dados existentes.
 
 A consulta automática de CEP utiliza o serviço ViaCEP e os campos de endereço
 permanecem editáveis após o preenchimento.
+
+ATUALIZAÇÃO — AJUSTES DE RH, FORNECEDORES E COMPRAS (DEZ/2026)
+- Antes de publicar a versão, execute MIGRACAO_AJUSTES_COMPRAS_FORNECEDORES_DEZEMBRO_2026.sql no SQL Editor do Supabase.
+- A migração adiciona campos ao cadastro de fornecedores, cria a tabela de pedidos de compra (com itens em JSON, status ABERTO/FECHADO e dados de fechamento) e cria o campo MOTIVO nos ajustes de ponto, preservando os dados anteriores.
+- Ajustes de ponto e abono: o formulário passa a apresentar ABONO antes de MOTIVO; o valor antigo de SISTEMA é copiado para MOTIVO pela migração.
+- Banco de horas: data de admissão fica bloqueada; HORAS ATUALIZADA é calculada como SALDO DE HORAS + HORAS FEITAS, usando HH:MM. SALDO e HORAS FEITAS continuam sendo os valores de entrada porque o cadastro atual não possui marcações de ponto suficientes para derivá-los automaticamente.
+- Equipamentos > Abastecimentos: propriedade é preenchida pelo equipamento selecionado e não pode ser editada. A subaba Aquisições foi retirada da navegação.
+- Observação: a tabela e estrutura de dados dos pedidos de compra estão preparadas nesta migração; a interface completa de criação/fechamento de pedidos ainda precisa ser implementada antes de disponibilizar a aba Compras aos usuários.
