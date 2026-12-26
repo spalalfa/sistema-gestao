@@ -226,30 +226,20 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 
 .purchase-readonly [data-remove-purchase-item]{display:none!important}
 
-/* Alinhamento central dos cards e itens das abas Visão Geral e Funcionários */
-#pageContent .stats-grid .stat-card,
-#pageContent .stats-grid .panel,
-#pageContent .module-summary .stat-card,
-#pageContent .overview-bottom > .panel {
-  text-align: center;
-}
-#pageContent .stat-head,
-#pageContent .stat-numbers,
-#pageContent .experience-person,
-#pageContent .notice-overview .experience-person,
-#pageContent .activity-row,
-#pageContent .absence-detail-row > div {
-  justify-content: center;
+/* Correções pontuais de alinhamento: manter textos e cards no layout original. */
+#pageContent .stat-numbers > div {
   align-items: center;
   text-align: center;
 }
-#pageContent .experience-person,
-#pageContent .notice-overview .experience-person {
-  align-items: center;
-}
-#pageContent .experience-list .experience-person small,
-#pageContent .notice-overview .experience-person small {
+.stat-icon {
+  display: grid;
+  place-items: center;
   text-align: center;
+  line-height: 1;
 }
-#pageContent .stat-numbers > div { align-items: center; text-align: center; }
-#pageContent .absence-detail-row > div { justify-items: center; }
+.clock-label {
+  color: var(--ink, #18385c);
+}
+[data-theme="dark"] .clock-label {
+  color: #f2f6fc;
+}
