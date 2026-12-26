@@ -20,3 +20,5 @@
 #report tr.trip-open-row .pill.open{background:#dc2626;color:#fff}
 #report tr.trip-open-row .row-btn{background:#b91c1c;color:#fff}
 #equipmentName:disabled{opacity:1;background:#eef2f7;color:#24364b;font-weight:800;cursor:not-allowed}
+
+.action-card:disabled,.action-card.disabled-action{opacity:.48;cursor:not-allowed;filter:grayscale(.25)}
