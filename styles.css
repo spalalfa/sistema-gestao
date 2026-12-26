@@ -225,3 +225,31 @@ tr.detail.hidden{display:none}tr.detail td{background:#1677e80a;font-size:12px;l
 [data-theme=dark] .purchase-item-row{background:#17283e;border-color:#3d5876}[data-theme=dark] .purchase-item-row [readonly]{background:#203650;color:#e8f1fc}
 
 .purchase-readonly [data-remove-purchase-item]{display:none!important}
+
+/* Alinhamento central dos cards e itens das abas Visão Geral e Funcionários */
+#pageContent .stats-grid .stat-card,
+#pageContent .stats-grid .panel,
+#pageContent .module-summary .stat-card,
+#pageContent .overview-bottom > .panel {
+  text-align: center;
+}
+#pageContent .stat-head,
+#pageContent .stat-numbers,
+#pageContent .experience-person,
+#pageContent .notice-overview .experience-person,
+#pageContent .activity-row,
+#pageContent .absence-detail-row > div {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#pageContent .experience-person,
+#pageContent .notice-overview .experience-person {
+  align-items: center;
+}
+#pageContent .experience-list .experience-person small,
+#pageContent .notice-overview .experience-person small {
+  text-align: center;
+}
+#pageContent .stat-numbers > div { align-items: center; text-align: center; }
+#pageContent .absence-detail-row > div { justify-items: center; }

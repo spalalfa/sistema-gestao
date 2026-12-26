@@ -82,3 +82,8 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- Campos adicionais solicitados para os lançamentos do banco de horas.
+alter table public.banco_horas
+  add column if not exists saida text,
+  add column if not exists motivo text;
