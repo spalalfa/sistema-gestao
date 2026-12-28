@@ -259,3 +259,12 @@ ATUALIZAÇÃO — ABA COMPRAS
 
 ATUALIZAÇÃO DE DEZEMBRO/2026 — NOVAS VERBAS, REAJUSTES E CADASTROS
 Antes de publicar esta versão, execute no SQL Editor do Supabase o arquivo MIGRACAO_NOVAS_VERBAS_REAJUSTES_E_CADASTROS.sql. A migração é aditiva e preserva os registros existentes.
+
+
+ATUALIZAÇÃO DEZEMBRO/2026 — COMPRAS, FORNECEDORES E DESLIGAMENTOS
+1. Antes de publicar o app.js atualizado, execute no SQL Editor do Supabase:
+   MIGRACAO_DESPESAS_DADOS_BANCARIOS_DEZ_2026.sql
+2. A migração adiciona os dados bancários dos fornecedores e cria a tabela despesas_compra.
+3. Depois, publique os arquivos atualizados do projeto (incluindo app.js).
+4. Em Compras, use PEDIDOS e DESPESAS para alternar entre os módulos.
+5. O número de medição é sugerido pela verba cadastrada e permanece editável.
