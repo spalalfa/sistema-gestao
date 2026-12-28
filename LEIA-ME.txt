@@ -255,3 +255,7 @@ ATUALIZAÇÃO — ABA COMPRAS
 - A tela permite criar pedidos em aberto, adicionar produtos/serviços em linhas separadas, calcular totais e fechar pedidos com dados fiscais e de pagamento.
 - Antes de usar, execute MIGRACAO_COMPRAS_COMPLETA.sql no SQL Editor do Supabase.
 - Publique juntos index.html, app.js e styles.css.
+
+
+ATUALIZAÇÃO DE DEZEMBRO/2026 — NOVAS VERBAS, REAJUSTES E CADASTROS
+Antes de publicar esta versão, execute no SQL Editor do Supabase o arquivo MIGRACAO_NOVAS_VERBAS_REAJUSTES_E_CADASTROS.sql. A migração é aditiva e preserva os registros existentes.
